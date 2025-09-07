@@ -1,0 +1,182 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Suraju Abdulhalim Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Reset */
+    * { margin:0; padding:0; box-sizing:border-box; font-family: 'Inter', sans-serif; }
+    body { overflow-x: hidden; }
+    
+    /* Colors */
+    :root {
+      --blue: #1e3a8a;
+      --white: #ffffff;
+      --accent: #2563eb;
+      --light-gray: #f9fafb;
+    }
+
+    /* Smooth animations */
+    * { transition: all 0.4s ease-in-out; }
+
+    /* Header */
+    header {
+      background: var(--blue);
+      color: var(--white);
+      padding: 1.5rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    header .logo { font-weight: 700; font-size: 1.5rem; cursor:pointer; }
+    nav a {
+      color: var(--white);
+      margin-left: 1rem;
+      text-decoration: none;
+      font-weight: 500;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+    }
+    nav a:hover { background: rgba(255,255,255,0.2); }
+
+    /* Main */
+    main {
+      background: var(--white);
+      padding: 4rem 2rem;
+      min-height: 80vh;
+      animation: fadeIn 1.2s ease-in-out;
+    }
+    @keyframes fadeIn { from {opacity:0; transform: translateY(20px);} to {opacity:1; transform: translateY(0);} }
+
+    /* Hero section */
+    .hero { display:flex; flex-wrap: wrap; gap:2rem; align-items:center; justify-content:space-between; }
+    .hero .content { max-width:600px; }
+    .hero h1 { font-size:2.5rem; margin-bottom:1rem; color:var(--blue); }
+    .hero p { font-size:1.1rem; margin-bottom:1.5rem; color:#333; }
+    .hero .btn { padding:0.7rem 1.5rem; border:none; border-radius:6px; cursor:pointer; font-weight:600; }
+    .hero .btn-primary { background: var(--blue); color: var(--white); }
+    .hero .btn-secondary { background: var(--white); color: var(--blue); border:2px solid var(--blue); }
+    .hero .btn:hover { transform: scale(1.05); }
+
+    /* Card animations */
+    .card {
+      background: var(--light-gray);
+      padding:1.5rem;
+      border-radius:12px;
+      box-shadow:0 6px 15px rgba(0,0,0,0.1);
+      transition: transform 0.5s, box-shadow 0.5s;
+    }
+    .card:hover { transform: translateY(-8px); box-shadow:0 12px 25px rgba(0,0,0,0.15); }
+
+    /* Grid for services */
+    .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:1.5rem; margin-top:2rem; }
+
+    /* Contact form */
+    form label { display:block; margin-bottom:1rem; }
+    form input { width:100%; padding:0.7rem 1rem; border-radius:6px; border:1px solid #ccc; }
+    form input:focus { outline:none; border-color: var(--blue); }
+    #contact-help { font-size:0.9rem; color:#555; margin-top:0.5rem; }
+
+    /* Footer */
+    footer { background: var(--blue); color: var(--white); text-align:center; padding:1.5rem 2rem; }
+
+    /* Hidden personal info */
+    .hidden-info { cursor:pointer; color: var(--accent); text-decoration:underline; }
+    .hidden-info span { display:none; }
+    .hidden-info.revealed span { display:inline; }
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">Suraju Abdulhalim</div>
+    <nav>
+      <a href="./work.html">Work</a>
+      <a href="./services.html">Services</a> <br>
+      <a href="./get a free audit .html">Audit</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="content">
+        <h1>Build a fast, SEO-optimized website that converts</h1>
+        <p>I craft sleek, accessible websites with clean HTML, CSS, and JavaScript—optimized for Core Web Vitals, great UX, and real results.</p>
+        <div style="display:flex; gap:12px;">
+          <a href="./get a free audit .html">free audit</a>
+           <a href="./work.html">see work></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="card">
+      <h2>What you get</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Technical SEO</h3>
+          <p>Semantic HTML, schema markup, fast LCP/CLS/INP, clean sitemaps & robots.txt.</p>
+        </div>
+        <div class="card">
+          <h3>Design & UX</h3>
+          <p>Modern, accessible UI with conversion-focused layouts and micro-interactions.</p>
+        </div>
+        <div class="card">
+          <h3>Analytics & Growth</h3>
+          <p>Privacy-friendly analytics, event tracking, A/B testing hooks, and on-page SEO.</p>
+        </div>
+      </div>
+    </section>sssss
+
+    <section id="contact" class="card">
+      <h2>Get your free audit</h2>
+      <form id="contact-form">
+        <label>
+          <span>Your Name</span>
+          <input name="name" required placeholder="Suraju Abdulhalim" />
+        </label>
+        <label>
+          <span>Email (Click to reveal)</span>
+          <div class="hidden-info" id="email-toggle">Show Email <span>surajuabdulhalim@gmail.com</span></div>
+        </label>
+        <label>
+          <span>Website / Idea</span>
+          <input name="site" placeholder="https://example.com" />
+        </label>
+        <button class="btn btn-primary" type="submit">Request Audit</button>
+        <p id="contact-help">I’ll reply with insights and quick wins within 24 hours.</p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <small>© <span id="y"></span> Suraju Abdulhalim — Built with HTML, CSS & JS.</small>
+  </footer>
+
+  <script>
+    // Year
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    // Email reveal
+    const toggle = document.getElementById('email-toggle');
+    toggle.addEventListener('click', () => {
+      toggle.classList.toggle('revealed');
+    });
+
+    // Form submission demo
+    const form = document.getElementById('contact-form');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(form).entries());
+      alert(Thanks, ${data.name || 'friend'}! I'll review ${data.site || 'your brief'} and email you at surajuabdulhalim@gmail.com.);
+      form.reset();
+    });
+  </script>
+</body>
+</html>

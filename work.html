@@ -1,0 +1,142 @@
+<!doctype html>
+
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Suraju Abdulhalim — Workspace</title>
+  <style>
+    :root{
+      --blue:#0b63d4; /* header/footer blue */
+      --beige:#f6efe3; /* main background */
+      --glass: rgba(255,255,255,0.65);
+      --accent: #073b82;
+      --font-size:40px;
+      --pad:24px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; background:var(--beige); color:#122;}/* Header */
+header{
+  background: linear-gradient(180deg,var(--blue), #0a54b0);
+  color:white; padding:calc(var(--pad) * 0.8) var(--pad); display:flex;align-items:center;justify-content:space-between; gap:12px; position:relative; overflow:hidden;
+}
+.brand{display:flex;align-items:center;gap:16px}
+.logo{width:68px;height:68px;border-radius:12px;background:rgba(255,255,255,0.12);display:grid;place-items:center;font-weight:700;font-size:22px;box-shadow:0 6px 18px rgba(11,99,212,0.2);}
+.title{font-size:var(--font-size);line-height:1;letter-spacing:0.6px}
+.subtitle{font-size:14px;opacity:0.9}
+
+/* floating shapes in header */
+.shape{position:absolute;opacity:0.18;filter:blur(6px);}
+.shape.s1{width:160px;height:160px;background:radial-gradient(circle at 30% 30%, #fff, var(--blue));right:12%;top:-30px;border-radius:28px;animation:float 8s ease-in-out infinite alternate;}
+.shape.s2{width:120px;height:120px;background:radial-gradient(circle at 70% 70%, #fff, #0a8cff);left:6%;top:-40px;border-radius:50%;animation:float 6s ease-in-out infinite alternate-reverse;}
+@keyframes float{to{transform:translateY(12px) rotate(6deg) scale(1.02)}}
+
+/* Main */
+main{padding:40px;min-height:calc(100vh - 220px);}
+.card{background:linear-gradient(180deg, rgba(255,255,255,0.7), rgba(255,255,255,0.55));backdrop-filter:blur(4px);border-radius:16px;padding:28px;box-shadow:0 12px 40px rgba(16,24,40,0.08);max-width:1100px;margin:28px auto}
+h1{margin:0 0 12px;font-size:var(--font-size)}
+p.lead{margin:0 0 18px;opacity:0.9}
+
+/* services list */
+ul.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;list-style:none;padding:0;margin:8px 0}
+.service{display:flex;align-items:flex-start;gap:12px;padding:14px;border-radius:12px;background:linear-gradient(180deg, rgba(10,20,40,0.02), rgba(10,20,40,0.02));transition:transform .28s cubic-bezier(.2,.9,.3,1), box-shadow .28s;cursor:default}
+.service:hover{transform:translateY(-8px) rotate(-0.5deg);box-shadow:0 18px 40px rgba(11,99,212,0.09)}
+.icon{width:68px;height:68px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--blue),#0a8cff);color:white;flex:0 0 68px;font-weight:700}
+.svc-title{font-size:20px;margin:0 0 6px}
+.svc-desc{margin:0;font-size:14px;opacity:0.86}
+
+footer{background:linear-gradient(0deg,var(--blue), #0a54b0);color:white;padding:18px;display:flex;align-items:center;justify-content:center;position:relative}
+footer small{opacity:0.9}
+
+/* decorative circles floating over page */
+.page-shape{position:fixed;z-index:0;filter:blur(8px);opacity:0.08}
+.ps1{right:6%;bottom:18%;width:220px;height:220px;background:conic-gradient(var(--blue), #0a8cff);border-radius:50%;animation:spin 26s linear infinite}
+.ps2{left:3%;top:36%;width:140px;height:140px;background:linear-gradient(45deg,#ffd;#ffea);border-radius:20px;transform:rotate(18deg);}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* small responsive tweaks */
+@media (max-width:720px){:root{--font-size:30px} .logo{width:56px;height:56px;font-size:18px} header{padding:14px} main{padding:18px}}
+
+/* subtle entrance animations */
+.card, .service{opacity:0;transform:translateY(18px);animation:entrance .6s forwards;}
+.card{animation-delay:0.08s}
+.service{animation-delay:0.22s}
+@keyframes entrance{to{opacity:1;transform:translateY(0)}}
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">SA</div>
+      <div>
+        <div class="title">Suraju Abdulhalim</div>
+        <div class="subtitle">Creative workspace • portfolio overview</div>
+      </div>
+    </div><!-- decorative shapes -->
+<div class="shape s1" aria-hidden="true"></div>
+<div class="shape s2" aria-hidden="true"></div>
+
+  </header>  <main>
+    <section class="card" aria-labelledby="work-head">
+      <h1 id="work-head">My Work</h1>
+      <p class="lead">A concise list of creative offerings — illustrated and ready. Font set to 40px for headings and strong presence.</p><ul class="services">
+    <li class="service">
+      <div class="icon" aria-hidden="true">WD
+        </div>
+      <div>
+        <h3 class="svc-title">Web Design</h3>
+        <p class="svc-desc">Responsive layouts, visual systems, and pixel-perfect mockups using modern UI patterns.</p>
+      </div>
+    </li>
+
+    <li class="service">
+      <div class="icon">UX</div>
+      <div>
+        <h3 class="svc-title">UX Design</h3>
+        <p class="svc-desc">User research, flows, wireframes, and interactive prototypes that reduce friction.</p>
+      </div>
+    </li>
+
+    <li class="service">
+      <div class="icon">GD</div>
+      <div>
+        <h3 class="svc-title">Graphic Design</h3>
+        <p class="svc-desc">Brand assets, illustrations, marketing materials, and visual storytelling.</p>
+      </div>
+    </li>
+
+    <li class="service">
+      <div class="icon">WDv</div>
+      <div>
+        <h3 class="svc-title">Web Development</h3>
+        <p class="svc-desc">Front-end and light back-end work — performant builds, accessible markup, and clean CSS.</p>
+      </div>
+    </li>
+
+    <li class="service">
+      <div class="icon">MP</div>
+      <div>
+        <h3 class="svc-title">Multiple Page Web Hosting</h3>
+        <p class="svc-desc">Setup and hosting of multi-page sites, domain setup, and deployment workflows.</p>
+      </div>
+    </li>
+
+    <li class="service">
+      <div class="icon">CL</div>
+      <div>
+        <h3 class="svc-title">Class Use Illustrations</h3>
+        <p class="svc-desc">Illustrations and visual aids tailored for classes, workshops, and teaching materials.</p>
+      </div>
+    </li>
+  </ul>
+</section>
+
+  </main>  <footer>
+    <small>© <span id="year"></span> Suraju Abdulhalim — All rights reserved</small>
+  </footer>  <!-- gentle JS to fill current year and stagger service animations -->  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    // Stagger each service card's entrance a little more for polish
+    document.querySelectorAll('.services .service').forEach((el,i)=>{ el.style.animationDelay = (0.18 + i*0.08) + 's'; });
+  </script></body>
+</html>
